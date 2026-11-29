@@ -1,59 +1,185 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# StayEasy – Hotel Reservation Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**StayEasy** is a web-based hotel reservation platform developed with Laravel. It allows visitors to explore hotels, compare available room types, and make reservations online. Customers can manage their reservations and submit reviews, while administrators have access to a dedicated dashboard to manage the platform.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Guest Features
+- Browse available hotels.
+- View detailed hotel information and photos.
+- Search and filter hotels by city and star rating.
+- Sort hotels by name, rating, and price.
+- Explore room types, prices, and capacities.
+- Register and log in to access customer features.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Customer Features
+- Make hotel room reservations.
+- Select check-in and check-out dates.
+- Choose room types and specify the number of guests.
+- Check room availability.
+- Prevent overlapping reservations for the same room.
+- View reservation history and details.
+- Cancel unpaid reservations.
+- Make simulated payments.
+- Submit reviews and ratings after completed stays.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Administrator Features
+- Dedicated administration dashboard.
+- Manage hotels (Create, Read, Update, Delete).
+- Manage room types.
+- Manage physical rooms.
+- View and manage customer reservations.
+- Update reservation statuses.
+- View and manage customer reviews.
+- View registered customers and their reservation history.
+- Monitor statistics such as hotels, rooms, customers, reservations, and revenue.
 
-## Learning Laravel
+## Technologies Used
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+| Technology | Purpose |
+|---|---|
+| PHP 8.2 | Backend programming |
+| Laravel | Web application framework |
+| MySQL | Database management |
+| HTML5 | Page structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Frontend interactions |
+| Blade | Laravel templating engine |
+| Vite | Frontend asset management |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Project Architecture
 
-## Laravel Sponsors
+The application uses the MVC (Model-View-Controller) architecture provided by Laravel.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- **Models:** Manage database entities and relationships.
+- **Views:** Display the user interface using Blade templates.
+- **Controllers:** Handle application logic and user requests.
+- **Middleware:** Protect administrative routes and restrict access based on user roles.
 
-### Premium Partners
+The platform uses role-based access control with customer and administrator accounts.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Database
 
-## Contributing
+The application uses a MySQL relational database with the following main tables:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- `users` – Customer and administrator accounts.
+- `hotels` – Hotel information.
+- `room_types` – Different room categories and prices.
+- `rooms` – Physical hotel rooms.
+- `reservations` – Customer booking information.
+- `payments` – Payment records.
+- `reviews` – Customer ratings and comments.
 
-## Code of Conduct
+## Installation and Setup
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 1. Clone the repository
 
-## Security Vulnerabilities
+```bash
+git clone https://github.com/YOUR_USERNAME/hotel-reservation.git
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 2. Navigate to the project directory
+
+```bash
+cd hotel-reservation
+```
+
+### 3. Install PHP dependencies
+
+```bash
+composer install
+```
+
+### 4. Install frontend dependencies
+
+```bash
+npm install
+```
+
+### 5. Configure the environment
+
+Copy `.env.example` and rename the copy to `.env`.
+
+Configure your database connection:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=hotel-reservation
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Create the database `hotel-reservation` in MySQL or phpMyAdmin.
+
+### 6. Generate the application key
+
+```bash
+php artisan key:generate
+```
+
+### 7. Run database migrations and seeders
+
+```bash
+php artisan migrate --seed
+```
+
+### 8. Create the storage symbolic link
+
+```bash
+php artisan storage:link
+```
+
+### 9. Start the application
+
+Open two terminals.
+
+Terminal 1:
+
+```bash
+php artisan serve
+```
+
+Terminal 2:
+
+```bash
+npm run dev
+```
+
+Open the application at:
+
+http://127.0.0.1:8000
+
+## Payment System
+
+StayEasy includes a simulated payment system for demonstration purposes.
+
+Customers can select a payment method and enter fictional card information. Submitting the form confirms the reservation without performing any real financial transaction.
+
+**No real payment gateway or bank transaction is integrated.**
+
+## Reservation Workflow
+
+1. A visitor creates a customer account or logs in.
+2. The customer browses available hotels.
+3. The customer selects a hotel and room type.
+4. The customer chooses reservation dates and the number of guests.
+5. The system checks room availability and prevents overlapping bookings.
+6. The reservation is created with a pending status.
+7. The customer completes the simulated payment.
+8. The reservation status changes to confirmed.
+9. The administrator can mark the reservation as completed after the stay.
+10. The customer can then submit a review.
+
+## Project Purpose
+
+This project was developed as part of a university web development project to practice Laravel application development, MVC architecture, database design, authentication, authorization, CRUD operations, and dynamic web interfaces.
+
+## Author
+
+Developed as a university project by **Kacem**.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project was developed for educational purposes.
