@@ -1,0 +1,42 @@
+
+.hero {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    background: #edf2f4;
+}
+
+.hero-content {
+    padding: 80px 0;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.hero-label {
+    color: #b58b37;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
