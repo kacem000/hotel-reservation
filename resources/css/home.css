@@ -3,7 +3,9 @@
     min-height: 550px;
     display: flex;
     align-items: center;
-    background: #edf2f4;
+    background:
+        radial-gradient(ellipse at 85% 20%, rgba(218, 183, 116, 0.18), transparent 40%),
+        linear-gradient(135deg, #f8f5ee 0%, #edf1f2 100%);
 }
 
 .hero-content {

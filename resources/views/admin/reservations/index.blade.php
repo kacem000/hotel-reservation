@@ -133,7 +133,7 @@
                                     </button>
                                 </form>
                             @else
-                                <span>—</span>
+                                <span>___</span>
                             @endif
                         </td>
                     </tr>
@@ -148,7 +148,7 @@
         </table>
     </div>
 
-    <div class="admin-pagination">
+    <div class="pagination-container">
         {{ $reservations->links('pagination::default') }}
     </div>
 

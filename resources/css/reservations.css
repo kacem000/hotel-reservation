@@ -434,6 +434,141 @@
     outline-offset: 2px;
 }
 
+/* Payment validation errors */
+.payment-errors {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 26px;
+    padding: 18px 20px;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #fff7f7 0%, #fef2f2 100%);
+    color: #7f1d1d;
+    box-shadow: 0 8px 22px rgba(220, 38, 38, .08);
+    animation: payment-error-in .25s ease-out;
+}
+
+.payment-errors-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #dc2626;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 4px 10px rgba(220, 38, 38, .25);
+}
+
+.payment-errors-content {
+    min-width: 0;
+}
+
+.payment-errors-content strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #991b1b;
+    font-size: 15px;
+}
+
+.payment-errors-content p {
+    margin: 0 0 10px;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.payment-errors-content ul {
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.payment-errors-content li {
+    position: relative;
+    padding-left: 16px;
+    color: #7f1d1d;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.payment-errors-content li::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #dc2626;
+}
+
+.reservation-page:has(form[action*="/payments/"]) .field-error {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 8px 11px;
+    border-radius: 7px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.reservation-page:has(form[action*="/payments/"]) .field-error::before {
+    content: "!";
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: #dc2626;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.reservation-page:has(form[action*="/payments/"]) .reservation-form-group input.is-invalid,
+.reservation-page:has(form[action*="/payments/"]) .reservation-form-group select.is-invalid {
+    border-color: #dc2626;
+    background-color: #fffafa;
+}
+
+.reservation-page:has(form[action*="/payments/"]) .reservation-form-group input.is-invalid:focus,
+.reservation-page:has(form[action*="/payments/"]) .reservation-form-group select.is-invalid:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, .13);
+}
+
+@keyframes payment-error-in {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .payment-errors {
+        animation: none;
+    }
+}
+
 @media (max-width: 650px) {
     .reservation-page:has(form[action*="/payments/"]) .reservation-form-container {
         padding: 20px;

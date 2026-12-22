@@ -86,6 +86,14 @@
 </section>
 @endsection
 
+
+
+
+
+
+
+
+
 @push('scripts')
 
 <script>
@@ -96,13 +104,7 @@
     const roomTypeSelect = document.getElementById('room_type_id');
     const guestsInput = document.getElementById('guests');
 
-
-    console.log('hotelSelect:', hotelSelect);
-console.log('roomTypeSelect:', roomTypeSelect);
-console.log('guestsInput:', guestsInput);
-
-
-
+    const roomTypeToSelect = selectedRoomTypeId || @json(old('room_type_id'));
     function updateRoomTypes() {
     const hotelId = hotelSelect.value;
 
@@ -127,7 +129,6 @@ console.log('guestsInput:', guestsInput);
         option.dataset.capacity = type.capacity;
 
         // Préselectionner le type de chambre choisi
-        const roomTypeToSelect = selectedRoomTypeId || @json(old('room_type_id'));
 
         if (String(type.id) === String(roomTypeToSelect)) {
             option.selected = true;

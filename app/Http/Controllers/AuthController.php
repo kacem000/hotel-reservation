@@ -19,7 +19,7 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => 'required|string|max:255|alpha',
             'email' => 'required|email|max:255|unique:users,email',
             'phone' => 'nullable|string|max:20',
             'password' => 'required|string|min:8|confirmed',
@@ -70,7 +70,6 @@ class AuthController extends Controller
             ->onlyInput('email');
     }
 
-    // Déconnecter l'utilisateur
     public function logout(Request $request)
     {
         Auth::logout();
