@@ -84,7 +84,7 @@
     </table>
 </div>
 
-<div class="pagination-container">
+    <div class="pagination-container">
     {{ $hotels->links('pagination::default') }}
 </div>
 

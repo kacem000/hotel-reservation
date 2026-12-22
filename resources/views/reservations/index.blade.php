@@ -103,6 +103,9 @@
             </div>
         @endforelse
 
+     
+        
+
         {{ $reservations->links('pagination::default') }}
     </div>
 </section>

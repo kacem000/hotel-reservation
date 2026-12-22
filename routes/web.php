@@ -65,7 +65,7 @@ Route::middleware('auth')->group(function () {
     ->name('reviews.create');
     Route::post('/reservations/{reservation}/review', [ReviewController::class, 'store'])
         ->name('reviews.store');
-        
+
 });
 //admin routes
 Route::middleware(['auth', 'admin'])

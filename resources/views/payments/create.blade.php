@@ -2,6 +2,9 @@
 @extends('layouts.app')
 
 @section('content')
+@php
+    $showCardForm = old('method') || $errors->any();
+@endphp
 <section class="reservation-page">
     <div class="container">
 
@@ -32,13 +35,13 @@
 
             <form action="{{ route('payments.store', $reservation) }}" method="POST">
                 @csrf
-
                 <div class="reservation-form-group">
                     <label for="method">Mode de paiement</label>
 
-                    <select name="method" id="method" required>
+                    <select name="method" id="method" required
+                            @error('method') class="is-invalid" @enderror>
                         <option value="">Choisir une méthode</option>
-                        <option value="simulated_card">Visa</option>
+                        <option value="simulated_card" @selected(old('method') === 'simulated_card')>Visa</option>
                         <option value="simulated_card">Mastercard</option>
                         <option value="simulated_card">E-dinar</option>
                         <option value="simulated_card">Edinar-smart</option>
@@ -49,31 +52,55 @@
                     @enderror
                 </div>
 
-                <div id="card-form" style="display: none;">
+                <div id="card-form" @if (! $showCardForm) style="display: none;" @endif>
 
                     <div class="reservation-form-group">
                         <label for="cardholder">Nom du titulaire</label>
                         <input type="text" id="cardholder"
-                               name="cardholder" required disabled>
+                               name="cardholder" value="{{ old('cardholder') }}"
+                               @error('cardholder') class="is-invalid" @enderror
+                               required @if (! $showCardForm) disabled @endif>
+
+                        @error('cardholder')
+                            <span class="field-error">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <div class="reservation-form-group">
                         <label for="card_number">Numéro de carte</label>
                         <input type="text" id="card_number"
-                               name="card_number" required disabled>
+                               name="card_number" value="{{ old('card_number') }}"
+                               @error('card_number') class="is-invalid" @enderror
+                               required @if (! $showCardForm) disabled @endif>
+
+                        @error('card_number')
+                            <span class="field-error">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <div class="reservation-form-group">
                         <label for="expiry">Date d'expiration</label>
                         <input type="text" id="expiry"
                                name="expiry" placeholder="MM/YY"
-                               required disabled>
+                               value="{{ old('expiry') }}"
+                               @error('expiry') class="is-invalid" @enderror
+                               required @if (! $showCardForm) disabled @endif>
+
+                        @error('expiry')
+                            <span class="field-error">{{ $message }}</span>
+                        @enderror
                     </div>
 
                     <div class="reservation-form-group">
                         <label for="cvv">CVV</label>
                         <input type="password" id="cvv"
-                               name="cvv" required disabled>
+                               name="cvv"
+                               @error('cvv') class="is-invalid" @enderror
+                               required @if (! $showCardForm) disabled @endif>
+
+                        @error('cvv')
+                            <span class="field-error">{{ $message }}</span>
+                        @enderror
                     </div>
 
                 </div>

@@ -1,6 +1,8 @@
 
 .hotels-section,
 .featured-hotels {
+    background:
+        linear-gradient(180deg, #ffffff 0%, #f7f5f0 100%);
     padding: 60px 0;
 }
 

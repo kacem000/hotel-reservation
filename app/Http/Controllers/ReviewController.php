@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Reservation;
+use App\Models\Review;
 use Illuminate\Http\Request;
 
 class ReviewController extends Controller
@@ -47,4 +48,5 @@ class ReviewController extends Controller
         return redirect()->route('reservations.index')
             ->with('success', 'Votre avis a été ajouté avec succès. Merci !');
     }
+
 }

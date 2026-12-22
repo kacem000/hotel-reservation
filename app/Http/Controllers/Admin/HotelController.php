@@ -58,8 +58,8 @@ class HotelController extends Controller
     public function update(Request $request, Hotel $hotel)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'city' => 'required|string|max:255',
+            'name' => 'required|string|max:255|alpha',
+            'city' => 'required|string|max:255|alpha',
             'address' => 'required|string|max:255',
             'description' => 'nullable|string',
             'stars' => 'required|integer|min:1|max:5',
@@ -81,12 +81,11 @@ class HotelController extends Controller
             ->with('success', 'Hôtel modifié avec succès.');
     }
 
-    // Delete a hotel safely
+    // Delete a hotel 
     public function destroy(Hotel $hotel)
     {
         $roomTypes = $hotel->roomTypes()->with('rooms.reservations')->get();
 
-        // Prevent deletion if one of the hotel's rooms has reservations
         foreach ($roomTypes as $type) {
             foreach ($type->rooms as $room) {
                 if ($room->reservations()->exists()) {
